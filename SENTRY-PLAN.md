@@ -34,7 +34,7 @@ VS Code extension: core logic lives in a framework-agnostic TypeScript package (
 - [x] 4. Add commit-message linter: detect missing why/proof, emit suggestions and a score
 - [x] 5. Render shareable output: generate SVG card (and PNG via canvas/sharp) plus a Markdown snippet
 - [x] 6. Build CLI: `commitcard <sha>` prints card path/Markdown; add `--web` flag
-- [ ] 7. Build local web preview: tiny static server serving the generated card and Markdown, no external services
+- [x] 7. Build local web preview: tiny static server serving the generated card and Markdown, no external services
 - [ ] 8. Add tests: fixtures of real commits (with and without structured messages) asserting why/what/proof extraction and card output
 - [ ] 9. Package core as a library and CLI as a thin bin; verify `npm run build` and `npm test` pass
 - [ ] 10. Write README: how to run the CLI/web app, how to generate a card, and how to turn it into a VS Code plugin (thin wrapper over commitcard-core)
