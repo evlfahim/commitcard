@@ -32,7 +32,7 @@ VS Code extension: core logic lives in a framework-agnostic TypeScript package (
 - [x] 2. Implement git reader: parse `git log`/`git show` (via child_process or simple-git) into a Commit object with message, author, files, diff stats
 - [x] 3. Write card generator: map Commit -> {why, what, proof} sections with a template fallback when the message lacks structure
 - [x] 4. Add commit-message linter: detect missing why/proof, emit suggestions and a score
-- [ ] 5. Render shareable output: generate SVG card (and PNG via canvas/sharp) plus a Markdown snippet
+- [x] 5. Render shareable output: generate SVG card (and PNG via canvas/sharp) plus a Markdown snippet
 - [ ] 6. Build CLI: `commitcard <sha>` prints card path/Markdown; add `--web` flag
 - [ ] 7. Build local web preview: tiny static server serving the generated card and Markdown, no external services
 - [ ] 8. Add tests: fixtures of real commits (with and without structured messages) asserting why/what/proof extraction and card output
