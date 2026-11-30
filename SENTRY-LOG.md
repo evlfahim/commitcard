@@ -1,0 +1,1 @@
+- 2026-12-01 03:46 Step 1 done: Scaffolded npm workspaces monorepo with commitcard-core (TypeScript library, strict, ESM, vitest) and commitcard-cli (thin bin wrapper). Root package.json has build/test scripts running across workspaces; typescript/vitest/@types/node installed. `npm run build` and `npm test` both pass (smoke tests in each package).

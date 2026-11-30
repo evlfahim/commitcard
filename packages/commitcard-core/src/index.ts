@@ -1,23 +1,9 @@
-export interface CommitInfo {
-  sha: string;
-  shortSha: string;
-  author: string;
-  email: string;
-  date: string;
-  subject: string;
-  body: string;
-  files: string[];
-  insertions: number;
-  deletions: number;
-}
+export { readCommit, parseCommit } from "./git.js";
+export type { CommitInfo, FileChange } from "./git.js";
 
 export interface CommitCard {
-  commit: CommitInfo;
+  commit: import("./git.js").CommitInfo;
   why: string;
   what: string;
   proof: string[];
-}
-
-export function placeholder(): string {
-  return "commitcard-core";
 }
