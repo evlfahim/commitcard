@@ -1,0 +1,18 @@
+{
+  "name": "commitcard-cli",
+  "version": "0.1.0",
+  "description": "CLI for CommitCard",
+  "type": "module",
+  "bin": {
+    "commitcard": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "commitcard-core": "0.1.0"
+  },
+  "license": "MIT"
+}

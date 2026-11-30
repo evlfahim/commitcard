@@ -28,7 +28,7 @@ TypeScript/Node (core library) + plain web viewer (no paid services); PNG via no
 VS Code extension: core logic lives in a framework-agnostic TypeScript package (commitcard-core); the extension is a thin wrapper that calls the CLI/API and renders the card in a webview — the same core also powers the CLI and web app
 
 ## Steps
-- [ ] 1. Scaffold npm package: npm init, TypeScript, vitest, and a commitcard-core/commitcard-cli split
+- [x] 1. Scaffold npm package: npm init, TypeScript, vitest, and a commitcard-core/commitcard-cli split
 - [ ] 2. Implement git reader: parse `git log`/`git show` (via child_process or simple-git) into a Commit object with message, author, files, diff stats
 - [ ] 3. Write card generator: map Commit -> {why, what, proof} sections with a template fallback when the message lacks structure
 - [ ] 4. Add commit-message linter: detect missing why/proof, emit suggestions and a score
