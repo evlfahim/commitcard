@@ -1,15 +1,44 @@
 # CommitCard
 
-Turn any local git commit into a shareable, readable card that explains **why** it changed, **what** changed, and the **proof** (diff stats, changed files, test/CI hints, linked issue/PR) — without leaving the terminal.
+**Turn any local git commit into a shareable, readable card that explains why it changed, what changed, and the proof — without leaving the terminal.**
 
-Local-first: reads `git log`/`git show` directly. No network, no API keys.
+![CommitCard desktop preview](docs/screenshots/desktop.png)
 
-## Install / build
+![CommitCard mobile preview](docs/screenshots/mobile.png)
+
+Local-first: reads `git log`/`git show` directly. No network, no API keys, no accounts.
+
+## Why CommitCard?
+
+Commits are where the reasoning lives, but most tools only show the diff. CommitCard makes a commit as legible as a changelog entry:
+
+| Tool | What it does | What it misses |
+| --- | --- | --- |
+| [dalezak/github-commit-to-trello-card](https://github.com/dalezak/github-commit-to-trello-card) | Attaches commits to Trello cards | No structured why/what/proof, no local-first rendering, no shareable visual card |
+| [aurorascharff/cronotype](https://github.com/aurorascharff/cronotype) | Profile-level personality archetype | Not per-commit; no proof or why/what breakdown |
+| [PenguinMod/PenguinMod-BasicApi](https://github.com/PenguinMod/PenguinMod-BasicApi) | Site-status cards | Not commit-level; no local generation |
+| [dpklinge/CommitmentCardsMod](https://github.com/dpklinge/CommitmentCardsMod) / [ChaoticBrain-Dead/First-Commit](https://github.com/ChaoticBrain-Dead/First-Commit) | Unrelated domains | No commit-card concept |
+| [leereilly/emoji](https://github.com/leereilly/emoji) | Emoji reference | Not a commit tool |
+
+CommitCard gives you a structured **Why / What / Proof** card per commit — with diff stats, changed files, test/CI hints, and linked issue/PR — rendered as SVG/PNG plus a Markdown snippet, generated entirely offline.
+
+## Features
+
+- **Local-first** — reads `git log`/`git show` directly; no network or API keys
+- **Structured card** — Why / What / Proof sections generated from the commit message + diff
+- **Auto-extracted proof** — diff stats, changed files, test/CI hints, linked issue/PR
+- **Shareable output** — PNG/SVG card plus a Markdown snippet for PRs, Slack, README
+- **CLI + local web preview** — `commitcard <sha>` and a tiny localhost server
+- **Commit-message linter** — flags missing why/proof, suggests a template, scores 0–100
+- **Deterministic, offline, testable** — framework-agnostic core separate from UI
+
+## Install
 
 ```sh
+git clone <this repo>
+cd commitcard
 npm install
 npm run build
-npm test
 ```
 
 This is an npm workspaces monorepo:
@@ -87,6 +116,14 @@ Proof: 12 tests pass; closes #123
 
 If the message lacks these sections, the card falls back to the raw subject/body and diff stats. Run `commitcard <sha> --lint` to get a score (0–100), issues, and suggestions (missing Why/What/Proof, missing conventional type prefix, missing issue/PR ref, long subject, thin body).
 
+## Tests
+
+```sh
+npm test
+```
+
+Runs vitest across both workspaces (core + CLI).
+
 ## VS Code plugin
 
 The core logic lives in `commitcard-core`, a framework-agnostic package. A VS Code extension is a thin wrapper:
@@ -98,9 +135,6 @@ The core logic lives in `commitcard-core`, a framework-agnostic package. A VS Co
 
 No changes to the core are needed; the CLI and web app already consume the same API.
 
-## Development
+## License
 
-```sh
-npm run build   # build all workspaces
-npm test        # run all tests (vitest)
-```
+MIT
