@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="456" viewBox="0 0 720 456" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+<rect width="720" height="456" rx="16" fill="#0f172a"/>
+<rect x="0" y="0" width="720" height="6" rx="3" fill="#38bdf8"/>
+<text x="28" y="58" fill="#38bdf8" font-size="12" letter-spacing="2">COMMITCARD</text>
+<text x="28" y="86" fill="#f8fafc" font-size="20" font-weight="700">Step 14: Improve the fallback card&apos;s Why section wording when</text>
+<text x="28" y="110" fill="#f8fafc" font-size="20" font-weight="700">the message lacks structure (e.g. &apos;No structured Why section;</text>
+<text x="28" y="116" fill="#94a3b8" font-size="12">94dd371 · Jarvis Sentry · 2026-12-01T00:11:18.000Z</text>
+<text x="28" y="142" fill="#a78bfa" font-size="11" font-weight="700" letter-spacing="2">WHY</text>
+<text x="28" y="164" fill="#e2e8f0" font-size="13">No structured Why section; subject: Step 14: Improve the fallback card&apos;s Why</text>
+<text x="28" y="184" fill="#e2e8f0" font-size="13">section wording when the message lacks structure (e.g. &apos;No structured Why</text>
+<text x="28" y="204" fill="#e2e8f0" font-size="13">section; subject: ...&apos;). Add a &quot;Why:&quot; section to explain the motivation.</text>
+<text x="28" y="250" fill="#34d399" font-size="11" font-weight="700" letter-spacing="2">WHAT</text>
+<text x="28" y="272" fill="#e2e8f0" font-size="13">Modifies SENTRY-LOG.md, SENTRY-PLAN.md, packages/commitcard-core/src/card.ts,</text>
+<text x="28" y="292" fill="#e2e8f0" font-size="13">packages/commitcard-core/test/card.test.ts (+5/-5).</text>
+<text x="28" y="338" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="2">PROOF</text>
+<text x="28" y="360" fill="#e2e8f0" font-size="13">• +5/-5 across 4 files</text>
+<text x="28" y="380" fill="#e2e8f0" font-size="13">• Tests mentioned in message</text>
+<text x="28" y="400" fill="#e2e8f0" font-size="13">• Build/lint mentioned in message</text>
+<text x="28" y="446" fill="#475569" font-size="10">+5/-5 · 4 files</text>
+</svg>
