@@ -23,7 +23,8 @@ describe("buildCard", () => {
 
   it("falls back when message lacks structure", () => {
     const card = buildCard(makeCommit({ body: "" }));
-    expect(card.why).toContain("add card generator");
+    expect(card.why).toContain("No structured Why section");
+    expect(card.why).toContain("feat: add card generator");
     expect(card.what).toContain("src/card.ts");
     expect(card.proof.some((p) => p.includes("+10/-2"))).toBe(true);
   });

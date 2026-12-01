@@ -64,9 +64,7 @@ export function buildCard(commit: CommitInfo): CommitCard {
 }
 
 function fallbackWhy(commit: CommitInfo): string {
-  const m = commit.subject.match(/^(?:feat|fix|chore|docs|refactor|test|perf|style|build|ci)(?:\([^)]+\))?!?:\s*(.*)$/i);
-  const core = m ? m[1] : commit.subject;
-  return `Change: ${core}. (No explicit "Why:" section in the commit message — add one to explain the motivation.)`;
+  return `No structured Why section; subject: ${commit.subject}. Add a "Why:" section to explain the motivation.`;
 }
 
 function fallbackWhat(commit: CommitInfo): string {
