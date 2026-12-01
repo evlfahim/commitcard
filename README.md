@@ -31,7 +31,7 @@ npx commitcard <sha>
 # Write outputs to a directory
 npx commitcard <sha> --out ./cards
 
-# Print the commit-message lint report
+# Print only the commit-message lint report (files are still written)
 npx commitcard <sha> --lint
 
 # Skip PNG rendering (SVG + Markdown only)

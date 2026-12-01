@@ -32,6 +32,13 @@ export function parseArgs(argv: string[]): Args {
   return args;
 }
 
+export function formatLintReport(lint: { score: number; issues: { severity: string; rule: string; message: string }[]; suggestions: string[] }): string {
+  const lines = [`Lint score: ${lint.score}/100`];
+  for (const i of lint.issues) lines.push(`  [${i.severity}] ${i.rule}: ${i.message}`);
+  for (const s of lint.suggestions) lines.push(`  -> ${s}`);
+  return lines.join("\n");
+}
+
 const HELP = `commitcard - turn a git commit into a shareable card
 
 Usage:
@@ -70,16 +77,15 @@ async function main() {
 
   const lint = lintCommit(commit);
 
-  console.log(markdown);
-  console.log(`---`);
-  console.log(`Markdown: ${mdPath}`);
-  console.log(`SVG:      ${svgPath}`);
-  if (pngOut) console.log(`PNG:      ${pngOut}`);
   if (args.lint) {
+    console.log(formatLintReport(lint));
+    console.error(`Files written: ${mdPath}, ${svgPath}${pngOut ? `, ${pngOut}` : ""}`);
+  } else {
+    console.log(markdown);
     console.log(`---`);
-    console.log(`Lint score: ${lint.score}/100`);
-    for (const i of lint.issues) console.log(`  [${i.severity}] ${i.rule}: ${i.message}`);
-    for (const s of lint.suggestions) console.log(`  -> ${s}`);
+    console.log(`Markdown: ${mdPath}`);
+    console.log(`SVG:      ${svgPath}`);
+    if (pngOut) console.log(`PNG:      ${pngOut}`);
   }
 
   if (args.web) {

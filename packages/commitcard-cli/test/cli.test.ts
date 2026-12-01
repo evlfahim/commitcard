@@ -22,3 +22,14 @@ describe("parseArgs", () => {
     expect(() => parseArgs(["--bogus"])).toThrow();
   });
 });
+
+import { formatLintReport } from "../src/cli.js";
+
+describe("formatLintReport", () => {
+  it("renders score, issues and suggestions", () => {
+    const out = formatLintReport({ score: 70, issues: [{ severity: "error", rule: "missing-why", message: "No 'Why:' section" }], suggestions: ["Add a Why line"] });
+    expect(out).toContain("Lint score: 70/100");
+    expect(out).toContain("[error] missing-why: No 'Why:' section");
+    expect(out).toContain("-> Add a Why line");
+  });
+});
