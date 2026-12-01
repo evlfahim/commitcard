@@ -11,16 +11,19 @@ interface Args {
   lint: boolean;
   help: boolean;
   noPng: boolean;
+  port: number;
 }
 
 export function parseArgs(argv: string[]): Args {
-  const args: Args = { sha: "HEAD", outDir: ".", web: false, lint: false, help: false, noPng: false };
+  const args: Args = { sha: "HEAD", outDir: ".", web: false, lint: false, help: false, noPng: false, port: 4173 };
   const positional: string[] = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--web") args.web = true;
     else if (a === "--lint") args.lint = true;
     else if (a === "--no-png") args.noPng = true;
+    else if (a === "--port") args.port = Number(argv[++i]);
+    else if (a.startsWith("--port=")) args.port = Number(a.slice("--port=".length));
     else if (a === "--help" || a === "-h") args.help = true;
     else if (a === "--out" || a === "-o") args.outDir = argv[++i] ?? ".";
     else if (a.startsWith("--out=")) args.outDir = a.slice("--out=".length);
@@ -28,6 +31,7 @@ export function parseArgs(argv: string[]): Args {
     else positional.push(a);
   }
   if (positional.length > 1) throw new Error("Too many positional arguments");
+  if (!Number.isInteger(args.port) || args.port < 0 || args.port > 65535) throw new Error(`Invalid port: ${args.port}`);
   if (positional.length === 1) args.sha = positional[0];
   return args;
 }
@@ -50,6 +54,7 @@ Options:
   --web        Start a local web preview server after generating
   --lint       Print commit-message lint report
   --no-png     Skip PNG rendering (SVG + Markdown only)
+  --port <n>   Port for --web preview (default: 4173; env PORT overrides)
   -h, --help   Show this help
 `;
 
@@ -89,12 +94,22 @@ async function main() {
   }
 
   if (args.web) {
-    const port = Number(process.env.PORT ?? 0);
-    const { url } = await startCardServer(
-      { markdown, svg, lintScore: args.lint ? lint.score : null, title: `CommitCard ${commit.shortSha}` },
-      port,
-      "127.0.0.1"
-    );
+    const port = process.env.PORT ? Number(process.env.PORT) : args.port;
+    let url: string;
+    try {
+      ({ url } = await startCardServer(
+        { markdown, svg, lintScore: args.lint ? lint.score : null, title: `CommitCard ${commit.shortSha}` },
+        port,
+        "127.0.0.1"
+      ));
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code === "EADDRINUSE") {
+        console.error(`commitcard: port ${port} is already in use (try --port <n>)`);
+        process.exit(1);
+      }
+      throw err;
+    }
     console.log(`---`);
     console.log(`Web preview: ${url}`);
     console.log("Press Ctrl+C to stop.");

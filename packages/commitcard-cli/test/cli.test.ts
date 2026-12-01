@@ -33,3 +33,17 @@ describe("formatLintReport", () => {
     expect(out).toContain("-> Add a Why line");
   });
 });
+
+describe("parseArgs --port", () => {
+  it("defaults to 4173", () => {
+    expect(parseArgs([]).port).toBe(4173);
+  });
+  it("parses --port and --port=", () => {
+    expect(parseArgs(["--port", "8080"]).port).toBe(8080);
+    expect(parseArgs(["--port=9000"]).port).toBe(9000);
+  });
+  it("rejects invalid ports", () => {
+    expect(() => parseArgs(["--port", "abc"])).toThrow(/Invalid port/);
+    expect(() => parseArgs(["--port", "70000"])).toThrow(/Invalid port/);
+  });
+});

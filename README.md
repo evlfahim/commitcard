@@ -39,6 +39,9 @@ npx commitcard <sha> --no-png
 
 # Start a local web preview after generating
 npx commitcard <sha> --web
+
+# Use a specific port (default: 4173; env PORT overrides)
+npx commitcard <sha> --web --port 8080
 ```
 
 Outputs (written to `--out`, default cwd):
@@ -49,7 +52,7 @@ Outputs (written to `--out`, default cwd):
 
 ### Web preview
 
-`--web` starts a tiny localhost server (no external services) serving:
+`--web` starts a tiny localhost server (no external services) on `127.0.0.1`, default port **4173** (override with `--port <n>` or the `PORT` env var). If the port is in use, the CLI exits 1 with a friendly message. Routes:
 
 - `/` — HTML page with the inline SVG card, Markdown, and optional lint score
 - `/card.svg` — the SVG card

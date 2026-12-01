@@ -40,5 +40,5 @@ VS Code extension: core logic lives in a framework-agnostic TypeScript package (
 - [x] 10. Write README: how to run the CLI/web app, how to generate a card, and how to turn it into a VS Code plugin (thin wrapper over commitcard-core)
 - [x] 11. Catch git errors in the CLI and print a friendly message (e.g. 'commit not found: <sha>') before exiting 1
 - [x] 12. Make --lint print only the lint report (or a clean combined output) instead of dumping the full Markdown snippet
-- [ ] 13. Document the web preview port behavior or bind to a fixed/configurable port (e.g. --port)
+- [x] 13. Document the web preview port behavior or bind to a fixed/configurable port (e.g. --port)
 - [ ] 14. Improve the fallback card's Why section wording when the message lacks structure (e.g. 'No structured Why section; subject: ...')
