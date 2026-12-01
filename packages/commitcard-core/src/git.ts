@@ -30,8 +30,25 @@ async function git(args: string[], cwd: string): Promise<string> {
   return stdout;
 }
 
+export class CommitError extends Error {}
+
 export async function readCommit(sha: string, cwd: string = process.cwd()): Promise<CommitInfo> {
-  const raw = await git(["show", "--no-color", "--format=" + FORMAT, "--numstat", "--find-renames", sha], cwd);
+  let raw: string;
+  try {
+    raw = await git(["show", "--no-color", "--format=" + FORMAT, "--numstat", "--find-renames", sha], cwd);
+  } catch (err) {
+    const e = err as { message?: string; stderr?: string };
+    const stderr = String(e?.stderr ?? "");
+    const msg = String(e?.message ?? err);
+    const detail = (stderr.trim() || msg).split("\n").filter(Boolean).pop() ?? msg;
+    if (/not a git repository|inside a git repository/i.test(stderr + msg)) {
+      throw new CommitError("not a git repository (run commitcard inside a git repo)");
+    }
+    if (/bad revision|unknown revision|ambiguous argument|did not match|not found|no such|fatal/i.test(stderr + msg)) {
+      throw new CommitError(`commit not found: ${sha}`);
+    }
+    throw new CommitError(`git error reading commit ${sha}: ${detail}`);
+  }
   return parseCommit(raw, sha);
 }
 

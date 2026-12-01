@@ -28,3 +28,11 @@ describe("parseCommit", () => {
     expect(c.deletions).toBe(1);
   });
 });
+
+describe("readCommit errors", () => {
+  it("throws CommitError with friendly message for bad sha", async () => {
+    const { readCommit, CommitError } = await import("../src/git.js");
+    await expect(readCommit("deadbeefdeadbeefdeadbeefdeadbeefdeadbeef")).rejects.toThrow(CommitError);
+    await expect(readCommit("deadbeefdeadbeefdeadbeefdeadbeefdeadbeef")).rejects.toThrow(/commit not found/);
+  });
+});

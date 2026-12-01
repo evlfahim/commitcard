@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { readCommit, buildCard, lintCommit, renderMarkdown, renderSvg, renderPng, startCardServer } from "commitcard-core";
+import { readCommit, buildCard, lintCommit, renderMarkdown, renderSvg, renderPng, startCardServer, CommitError } from "commitcard-core";
 
 interface Args {
   sha: string;
